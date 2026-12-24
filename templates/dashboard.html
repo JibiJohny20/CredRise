@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% if not report %}<div class="card"><h1>No report yet</h1><a href="{{ url_for('onboard') }}">Add your credit report</a></div>{% else %}
+<h1>Welcome, {{ user.name }}</h1><div class="tabs">
+<input type="radio" name="tab" id="d1" checked><input type="radio" name="tab" id="d2"><input type="radio" name="tab" id="d3">{% if demo %}<input type="radio" name="tab" id="d4">{% endif %}
+<div class="tabnav"><label for="d1">Overview</label><label for="d2">Action plan</label><label for="d3">Closed cases</label>{% if demo %}<label for="d4">Demo</label>{% endif %}</div>
+<div class="panels"><section class="panel"><div class="grid"><div class="card forest"><h2>Credit score</h2><p class="big">{{ report.score or 'Not given' }}</p><p class="mute">As reported on {{ report.as_of }}</p></div>
+<div class="card"><h2>Card use</h2><p class="big">{{ m.utilisation|round|int }}%</p><div class="bar"><i style="width:{{ [m.utilisation,100]|min }}%"></i></div><p class="mute">Aim for under 30%</p></div>
+<div class="card"><h2>Overdue</h2><p class="big">₹{{ '{:,.0f}'.format(m.overdue) }}</p><p class="mute">Status: {{ band }}</p></div></div>
+<div class="grid"><div class="card"><h2>On-time streak</h2><p class="big">{{ streak[0] }} month{{ "" if streak[0] == 1 else "s" }}</p>{% for b in streak[1] %}<p>&#9733; {{ b }}</p>{% else %}<p class="mute">First badge at 3 months.</p>{% endfor %}</div>
+<div class="card"><h2>Use per account</h2>{% for a in report.accounts if a.limit and a.id in m.per_card %}<p class="mute">{{ a.lender }} {{ m.per_card[a.id]|round|int }}%</p><div class="bar"><i style="width:{{ [m.per_card[a.id],100]|min }}%"></i></div>{% endfor %}</div>
+<div class="card"><h2>Score trend</h2>{% for d, s in scores %}<p class="mute">{{ d }}: {{ s }}</p><div class="bar"><i style="width:{{ (s-300)/6 }}%"></i></div>{% else %}<p class="mute">No score on your reports.</p>{% endfor %}</div></div>
+<h2>Top problems</h2><div class="grid">{% for p in probs[:3] %}<div class="card"><h2>{{ p.title }}</h2><p>{{ p.evidence }}</p><p><b>What this means:</b> {{ p.meaning }}</p><p><b>If ignored:</b> {{ p.if_ignored }}</p><p class="mute">{{ p.severity }} priority. Typical time: {{ p.expected_time }}</p></div>{% else %}<p>No problems found.</p>{% endfor %}</div>
+<p class="mute">CredRise does not calculate your official bureau score and cannot guarantee a change.</p>
+</section>
+<section class="panel"><div class="card"><h2>Your action plan</h2>{% for c in cases %}<div class="item"><a href="{{ url_for('case', cid=c.id) }}">{{ c.title }} {{ c.lender }}</a><br>{{ c.action.text if c.action }}<br><span class="mute">{{ c.state.replace('_',' ')|capitalize }}</span></div>{% else %}<p>No open cases.</p>{% endfor %}</div>
+</section>
+<section class="panel"><div class="card"><h2>Closed cases</h2>{% for c in all_cases if c.state == 'CLOSED' %}<p>{{ c.title }} {{ c.lender }}: {{ c.close_reason.replace('_',' ') }}</p>{% else %}<p class="mute">None yet.</p>{% endfor %}</div></section>
+{% if demo %}<section class="panel"><form method="post" action="{{ url_for('demo_tools') }}" class="card">{{ token() }}<h2>Demo controls</h2>{% for v, t in [('act','Complete actions'),('forward','Skip 35 days'),('improved','Load improved report'),('worse','Load worse report')] %}<button class="alt" name="do" value="{{ v }}">{{ t }}</button>{% endfor %}</form></section>{% endif %}
+</div></div>{% endif %}
+{% endblock %}

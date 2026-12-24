@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}
+<h1>Alerts</h1><div class="card">{% for n in rows %}<div class="item">{{ n.msg }}<br><span class="mute">{{ n.ts }}</span></div>{% else %}<p>Nothing yet.</p>{% endfor %}</div>{% endblock %}

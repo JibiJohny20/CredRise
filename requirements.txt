@@ -1,0 +1,10 @@
+flask>=3.0
+cryptography
+pdfplumber
+reportlab
+pytesseract
+pdf2image
+scikit-learn
+psycopg2-binary
+gunicorn
+pytest

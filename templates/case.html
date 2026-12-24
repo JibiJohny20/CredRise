@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+<h1>{{ c.title }} {{ c.lender }}</h1><div class="card"><p>{{ c.evidence }}. {{ c.meaning }}</p><p><b>{{ c.action.text }}</b></p><p class="mute">By {{ c.action.deadline }}. Status: {{ c.state.replace('_',' ')|lower }}. {{ c.outcome_detail }}</p>
+<p><b>Verified when:</b> {{ c.verify_rule }}</p><p class="mute">Why ranked {{ c.rank }}: {{ c.why }}</p>{% if c.state == 'ESCALATED' %}<p><b>Next step:</b> contact the lender with proof, then raise a bureau dispute, then the RBI Ombudsman after 30 days.</p>{% endif %}
+<form method="post" enctype="multipart/form-data">{{ token() }}
+{% if c.state == 'AWAITING_USER' %}<p><label><input type="checkbox" name="commit" value="1">I will do this</label></p><button name="do" value="accept">Accept plan</button><button class="alt" name="do" value="alternative">Show another option</button><button class="alt" name="do" value="snooze">Remind me later</button><button class="alt" name="do" value="decline">Decline</button>
+{% elif c.state == 'SCHEDULED' %}<button name="do" value="start">Start</button>
+{% elif c.state == 'IN_PROGRESS' %}<input type="file" name="proof"><button class="alt" name="do" value="proof">Upload proof</button><button name="do" value="done">Mark as done</button>
+{% elif c.state == 'ESCALATED' %}<label>Proof or ticket number<input name="note"></label><button name="do" value="resubmit">Send follow-up</button>{% endif %}
+{% if c.pending_match %}<button name="do" value="match">Yes, it is the same account</button>{% endif %}</form>
+{% for p in proofs %}<a href="{{ url_for('proof', pid=p.id) }}">{{ p.name }}</a> {% endfor %}</div>
+{% if checklist %}<div class="card"><form method="post">{{ token() }}<label>Dispute acknowledgement number<input name="note" required></label><button name="do" value="ack">Start 30-day clock</button></form>{% if c.dispute_ack %}<p>Tracking {{ c.dispute_ack }} since {{ c.dispute_date }}</p>{% endif %}<h2>Documents to collect</h2><ul>{% for x in checklist %}<li>{{ x }}</li>{% endfor %}</ul>{% for k, v in letters.items() %}<details><summary>Letter to {{ k }}</summary><pre>{{ v }}</pre></details>{% endfor %}</div>{% endif %}
+<div class="card"><h2>History</h2>{% for l in log %}<p class="mute">{{ l.ts }}: {{ l.too.replace('_',' ')|lower }} ({{ l.actor }})</p>{% endfor %}</div>
+{% endblock %}

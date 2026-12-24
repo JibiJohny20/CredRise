@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+<div class="tabs">
+<input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3"><input type="radio" name="tab" id="t4">
+<div class="tabnav"><label for="t1">Home</label><label for="t2">How it works</label><label for="t3">How it helps</label><label for="t4">Architecture</label></div>
+<div class="panels">
+<section class="panel"><div class="hero"><div><h1>Fix your credit, then check it worked</h1><p class="mute">CredRise finds what is holding you back and verifies each fix against your next report.</p>
+<div class="cta"><a href="{{ url_for('register') }}">Create an account</a>{% if demo %}<form method="post" action="{{ url_for('demo') }}">{{ token() }}<button>Try the demo</button></form>{% endif %}</div></div>
+<div class="orbit" aria-hidden="true"><div class="chip">Find<b>Problems</b>in your report</div><div class="chip">Act<b>One step</b>for each case</div><div class="chip">Verify<b>Next report</b>shows the change</div></div></div></section>
+<section class="panel"><h2>How it works</h2><ol class="flow"><li><b>1. Add your report</b>Your credit report is the starting point.</li><li><b>2. Measure</b>CredRise checks card use and overdue amounts.</li><li><b>3. Open cases</b>Each problem becomes a case with an action.</li><li><b>4. You act</b>Work through your action plan.</li><li><b>5. Verify</b>Your next report is used to check each fix.</li></ol></section>
+<section class="panel"><h2>How it helps you improve</h2><div class="grid"><div class="card forest"><h2>Card use</h2><p>See how much of your limit is in use, against a target of under 30%.</p></div><div class="card"><h2>Overdue amounts</h2><p>See what is past due, so you know what needs attention.</p></div><div class="card"><h2>Proof of progress</h2><p>Cases are checked against a newer report, not just ticked off.</p></div></div><p class="mute">Score changes depend on the credit bureau and are not guaranteed.</p></section>
+<section class="panel"><h2>System architecture</h2><ol class="flow"><li><b>Browser</b>Jinja pages, CSS and Chart.js</li><li><b>Flask application</b>Routes, login and CSRF protection</li><li><b>Analysis</b>Utilisation, overdue amount and status band</li><li><b>Case engine</b>Actions, case states and closing reasons</li><li><b>Data store</b>Users, reports and cases</li></ol></section>
+</div></div>
+{% endblock %}

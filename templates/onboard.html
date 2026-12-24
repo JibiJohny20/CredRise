@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Add your report</h1>
+<form method="post" class="card forest"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>The easy way</h2><p>We fetch your report for you. Nothing to type.</p><p class="mute">Simulated in this prototype: it returns sample data. A live version would ask for your OTP consent and use a bureau partner.</p><button name="path" value="connect">Get my report</button></form>
+<details class="card"><summary>Other ways: upload a PDF or type it in</summary><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Credit report PDF<input type="file" name="report" accept=".pdf"></label><button name="path" value="pdf">Upload report</button><button class="alt" name="path" value="manual">Enter manually</button></form></details>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>Your progress</h1>
+{% if pts|length < 2 %}<div class="card"><p>Add a second report to see your trend.</p></div>{% else %}
+<div class="card"><canvas id="trend" height="120"></canvas></div>
+<div class="card"><h2>Baseline to latest</h2>{% for k, v in delta.items() %}<p>{{ k.replace('_',' ')|capitalize }}: {{ v if v is not none else 'n/a' }}</p>{% endfor %}
+<p class="mute">Scores are as reported by the bureau. CredRise does not calculate an official score.</p></div>
+<script id="pts" type="application/json">{{ pts|tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="{{ url_for('static', filename='progress.js') }}"></script>
+{% endif %}
+{% if st %}<div class="card"><h2>On-time streak</h2><p class="big">{{ st.worst }} month{{ "" if st.worst == 1 else "s" }}</p><p class="mute">Across all active accounts.</p>
+{% if ms %}<p>Milestone: {{ ms }} months without a late payment.</p>{% endif %}</div>{% endif %}
+{% for id, c in clocks.items() if c %}<div class="card"><h2>Dispute {{ id }}</h2><p>{{ c.days_left }} days left in the lender window. {{ c.next_step }}.</p></div>{% endfor %}
+{% endblock %}

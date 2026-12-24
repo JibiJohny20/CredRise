@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+<form method="post" class="card">{{ token() }}<h1>Verify your contacts</h1>{% for s in sent %}<p class="mute">Simulated {{ s.channel }} code: {{ s.code }}</p>{% endfor %}<label>Email code<input name="email_code" required></label><label>Phone code<input name="phone_code" required></label><button>Verify</button></form>
+{% endblock %}

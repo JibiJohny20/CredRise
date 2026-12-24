@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}
+<h1>Support</h1><form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Your message<textarea name="msg" rows="4" required></textarea></label><button>Send</button></form>{% for r in rows %}<div class="card"><p>{{ r.msg }}</p><p class="mute">Reply: {{ r.reply or 'waiting' }}</p></div>{% endfor %}{% endblock %}
